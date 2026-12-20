@@ -271,3 +271,9 @@ header nav .nav-sections .nav-drop > button[aria-expanded='false'] + ul {
 header nav .nav-tools {
   grid-area: tools;
 }
+
+/* language switch: the current language is bold */
+header nav .nav-tools a[aria-current='true'] {
+  font-weight: 700;
+  text-decoration: none;
+}
