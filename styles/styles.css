@@ -323,3 +323,34 @@ main .section.highlight {
   margin: 0;
   padding: 40px 0;
 }
+
+/* article template (job pages): a narrow reading column */
+body.article main > .section > .default-content-wrapper {
+  max-width: 800px;
+}
+
+body.article main .default-content-wrapper h1 {
+  font-size: var(--heading-font-size-xl);
+}
+
+/* the line under the title (location and team) reads as a subtitle */
+body.article main .default-content-wrapper h1 + p {
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #dadada;
+  color: var(--dark-color);
+  font-size: var(--body-font-size-s);
+}
+
+body.article main .default-content-wrapper h2 {
+  font-size: var(--heading-font-size-m);
+  margin-top: 1.4em;
+}
+
+body.article main .default-content-wrapper ul {
+  padding-left: 1.2em;
+}
+
+body.article main .default-content-wrapper li {
+  margin-bottom: 0.4em;
+}
