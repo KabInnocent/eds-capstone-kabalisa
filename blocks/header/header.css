@@ -1,6 +1,7 @@
 /* header and nav layout */
 header .nav-wrapper {
-  background-color: var(--background-color);
+  background-color: var(--dark-color);
+  color: var(--background-color);
   width: 100%;
   z-index: 2;
   position: fixed;
@@ -53,6 +54,11 @@ header nav a:any-link {
   color: currentcolor;
 }
 
+header nav a:any-link:hover,
+header nav a:any-link:focus-visible {
+  color: var(--accent-color);
+}
+
 /* hamburger */
 header nav .nav-hamburger {
   grid-area: hamburger;
@@ -67,7 +73,7 @@ header nav .nav-hamburger button {
   border: 0;
   border-radius: 0;
   padding: 0;
-  background-color: var(--background-color);
+  background-color: var(--dark-color);
   color: inherit;
   overflow: initial;
   text-overflow: initial;
@@ -246,7 +252,8 @@ header nav .nav-sections .nav-drop > button[aria-expanded='false'] + ul {
     width: 200px;
     top: 150%;
     padding: 16px;
-    background-color: var(--light-color);
+    border-top: 3px solid var(--accent-color);
+    background-color: var(--dark-color);
     white-space: initial;
   }
 
@@ -259,7 +266,7 @@ header nav .nav-sections .nav-drop > button[aria-expanded='false'] + ul {
     height: 0;
     border-left: 8px solid transparent;
     border-right: 8px solid transparent;
-    border-bottom: 8px solid var(--light-color);
+    border-bottom: 8px solid var(--accent-color);
   }
 
   header nav .nav-sections .default-content-wrapper > ul > li > ul > li {
@@ -274,6 +281,7 @@ header nav .nav-tools {
 
 /* language switch: the current language is bold */
 header nav .nav-tools a[aria-current='true'] {
+  color: var(--accent-color);
   font-weight: 700;
   text-decoration: none;
 }

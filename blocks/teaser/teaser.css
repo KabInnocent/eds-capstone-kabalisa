@@ -61,8 +61,8 @@
 
 /* dark variant */
 .teaser.dark > ul > li {
-  border-color: var(--text-color);
-  background-color: var(--text-color);
+  border-color: var(--dark-color);
+  background-color: var(--dark-color);
   color: var(--background-color);
 }
 
