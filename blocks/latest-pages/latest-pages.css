@@ -1,0 +1,28 @@
+.latest-pages > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.latest-pages > ul > li {
+  padding: 16px;
+  border: 1px solid #dadada;
+  background-color: var(--background-color);
+}
+
+.latest-pages > ul > li:only-child {
+  max-width: 360px;
+}
+
+.latest-pages h3 {
+  margin: 0 0 8px;
+  font-size: var(--heading-font-size-m);
+}
+
+.latest-pages p {
+  margin: 0;
+  font-size: var(--body-font-size-s);
+}
