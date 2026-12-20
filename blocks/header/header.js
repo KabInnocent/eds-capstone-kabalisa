@@ -86,6 +86,38 @@ function toggleMenu(nav, navSections, forceExpanded = null) {
   }
 }
 
+const LANGUAGES = ['en', 'it'];
+
+/**
+ * Points the language links in the nav tools to the same page in the other language.
+ * If that page does not exist, the link keeps pointing to the language home.
+ * @param {Element} nav The nav element
+ */
+async function decorateLanguageSwitch(nav) {
+  const { pathname } = window.location;
+  const current = LANGUAGES.find((lang) => pathname === `/${lang}` || pathname.startsWith(`/${lang}/`));
+  if (!current) return;
+  const rest = pathname.slice(current.length + 1);
+
+  await Promise.all([...nav.querySelectorAll('.nav-tools a[href]')].map(async (link) => {
+    const linkPath = new URL(link.href, window.location).pathname;
+    const lang = LANGUAGES.find((l) => linkPath === `/${l}` || linkPath === `/${l}/`);
+    if (!lang) return;
+    link.lang = lang;
+    if (lang === current) {
+      link.setAttribute('aria-current', 'true');
+      return;
+    }
+    const target = `/${lang}${rest}`;
+    try {
+      const resp = await fetch(target, { method: 'HEAD' });
+      if (resp.ok) link.href = target;
+    } catch (e) {
+      // keep the link to the language home
+    }
+  }));
+}
+
 /**
  * loads and decorates the header, mainly the nav
  * @param {Element} block The header block element
@@ -157,4 +189,7 @@ export default async function decorate(block) {
   navWrapper.className = 'nav-wrapper';
   navWrapper.append(nav);
   block.append(navWrapper);
+
+  // not awaited: the nav is usable while the links are being checked
+  decorateLanguageSwitch(nav);
 }

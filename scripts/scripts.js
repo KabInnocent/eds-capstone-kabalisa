@@ -160,7 +160,8 @@ export function decorateMain(main) {
  * @param {Element} doc The container element
  */
 async function loadEager(doc) {
-  document.documentElement.lang = 'en';
+  const pageLang = window.location.pathname.split('/')[1];
+  document.documentElement.lang = ['en', 'it'].includes(pageLang) ? pageLang : 'en';
   decorateTemplateAndTheme();
   const main = doc.querySelector('main');
   if (main) {
